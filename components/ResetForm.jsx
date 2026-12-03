@@ -21,7 +21,7 @@ export default function ResetForm({ enabled }) {
     setBusy(true);
     setError("");
     try {
-      const r = await api("/api/reset-password", { method: "POST", body: { action: "list", admin } });
+      const r = await api("/api/reset-password", { method: "POST", body: { action: "list", admin }, quiet401: true });
       setAccounts(r.accounts);
       setUsername(r.accounts[0]?.username ?? "");
     } catch (err) {
@@ -36,7 +36,7 @@ export default function ResetForm({ enabled }) {
     setBusy(true);
     setError("");
     try {
-      const r = await api("/api/reset-password", { method: "POST", body: { admin, username, password } });
+      const r = await api("/api/reset-password", { method: "POST", body: { admin, username, password }, quiet401: true });
       setDone(accounts.find((a) => a.username === r.username)?.name ?? r.username);
     } catch (err) {
       setError(err.message);

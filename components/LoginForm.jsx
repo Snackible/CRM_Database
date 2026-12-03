@@ -18,7 +18,7 @@ export default function LoginForm({ mode, canRegister, canReset, version }) {
     setBusy(true);
     setError("");
     try {
-      await api("/api/session", { method: "POST", body: { username, password } });
+      await api("/api/session", { method: "POST", body: { username, password }, quiet401: true });
       window.location.href = "/";
     } catch (err) {
       setError(err.message);

@@ -17,7 +17,7 @@ export default function RegisterForm() {
     setBusy(true);
     setError("");
     try {
-      const r = await api("/api/register", { method: "POST", body: f });
+      const r = await api("/api/register", { method: "POST", body: f, quiet401: true });
       setDone(r.username);
     } catch (err) {
       setError(err.message);
