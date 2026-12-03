@@ -10,4 +10,4 @@ export function proxy(request) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/((?!api|_next|login|register|favicon.ico).*)"] };
+export const config = { matcher: ["/((?!api|_next|login|register|reset-password|favicon.ico).*)"] };
