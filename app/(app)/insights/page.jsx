@@ -5,7 +5,7 @@ import { byMonth, leadsSummary, newClients, quietRegulars, topClients, totals } 
 import { parsePeriod } from "@/lib/periods";
 import { isoDay } from "@/lib/metrics";
 import { agoLabel, dateLabel, money } from "@/lib/format";
-import StageControl from "@/components/StageControl";
+import LeadStageCell from "@/components/LeadStageCell";
 
 export const metadata = { title: "Insights · Snackible CRM" };
 
@@ -116,7 +116,7 @@ export default async function InsightsPage() {
                 {leads.rows.map((l) => (
                   <tr key={l.id}>
                     <td><Link className="name" href={`/clients/${l.id}`}>{l.name}</Link><span className="sub">{l.owner}</span></td>
-                    <td><StageControl stage={l.lead_stage} size="sm" /></td>
+                    <td><LeadStageCell id={l.id} stage={l.lead_stage} /></td>
                     <td className="nowrap">{l.last_touch ? dateLabel(l.last_touch, false) : "never"}</td>
                   </tr>
                 ))}

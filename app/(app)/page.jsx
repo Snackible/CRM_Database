@@ -5,7 +5,7 @@ import { agoLabel, dateLabel, money, notePreview } from "@/lib/format";
 import { BerthStrip, StatusChip } from "@/components/Berth";
 import { Bar, CollapsibleCard } from "@/components/Cards";
 import MonthPicker from "@/components/MonthPicker";
-import StageControl from "@/components/StageControl";
+import LeadStageCell from "@/components/LeadStageCell";
 import { byMonth, leadsSummary, newClients, standingCounts, topClients, totals } from "@/lib/insights";
 import { parsePeriod } from "@/lib/periods";
 import { isoDay } from "@/lib/metrics";
@@ -198,7 +198,7 @@ export default async function Overview({ searchParams }) {
                 {s.leads.rows.map((l) => (
                   <tr key={l.id}>
                     <td><Link className="name" href={`/clients/${l.id}`}>{l.name}</Link><span className="sub">{l.owner}</span></td>
-                    <td><StageControl stage={l.lead_stage} size="sm" /></td>
+                    <td><LeadStageCell id={l.id} stage={l.lead_stage} /></td>
                     <td className="nowrap">{l.last_touch ? dateLabel(l.last_touch, false) : "never"}</td>
                   </tr>
                 ))}
