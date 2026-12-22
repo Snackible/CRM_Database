@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Building2, Check, MessageSquare, DatabaseBackup, FileText, LayoutDashboard, Lightbulb, Palette, Plus, Receipt, RefreshCw, Search, Target, Unlink, Upload, Users } from "lucide-react";
+import { Bell, Building2, Check, MessageSquare, DatabaseBackup, FileText, LayoutDashboard, Lightbulb, Palette, Plus, Receipt, RefreshCw, Search, Target, Unlink, Upload, Users } from "lucide-react";
 import { THEMES, THEME_KEY } from "@/lib/themes";
 import { api } from "@/lib/client-api";
 import Logo from "@/components/Logo";
@@ -42,6 +42,7 @@ export default function Shell({ children, user, role = "b2b", unmatched = 0, sam
     { href: "/", label: "Overview", short: "Home", icon: LayoutDashboard },
     { href: "/clients", label: "Clients", icon: Users, extent: bar(extent.clients) },
     { href: "/leads", label: "Leads", icon: Target, extent: bar(extent.leads) },
+    { href: "/reminders", label: "Reminders", icon: Bell },
     { href: "/insights", label: "Insights", icon: Lightbulb },
     { href: "/unmatched", label: "Unmatched", icon: Unlink, count: unmatched, extent: bar(extent.unmatched) },
     { href: "/imports", label: "Imports & backup", short: "Imports", icon: DatabaseBackup },
