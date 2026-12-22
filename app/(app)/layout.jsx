@@ -4,6 +4,7 @@ import Shell from "@/components/Shell";
 import { currentAccount } from "@/lib/http";
 import { shellCounts } from "@/lib/queries";
 import { syncIfDue } from "@/lib/sheetSync";
+import { screenIfDue } from "@/lib/reminders";
 import { versionInfo } from "@/lib/version";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,8 @@ export default async function AppLayout({ children }) {
   // With no scheduler, the Google Sheet feeds are read again whenever someone opens the CRM and the last read
   // was over an hour ago. It runs after the page is sent, so nobody waits for it.
   after(() => syncIfDue("Automatic sync").catch((e) => console.error("Automatic sheet sync failed:", e.message)));
+  // Same background pattern for the 10-day reminder screen: it runs only when 10+ days have passed since the last.
+  after(() => screenIfDue().catch((e) => console.error("Reminder screen failed:", e.message)));
   return (
     <Shell
       user={account?.name ?? ""}
