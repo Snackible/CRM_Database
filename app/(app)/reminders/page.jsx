@@ -28,7 +28,7 @@ export default async function RemindersPage({ searchParams }) {
           <h1>Reminders</h1>
           <p>Who to reach out to now: regulars that have gone quiet, and open leads waiting on a follow-up. Worked out live, B2B only.</p>
           {screen && (
-            <p className="sub">Last reminder screen on {dateLabel(screen.date, false)} — {screen.regulars.toLocaleString("en-IN")} regulars, {screen.leads.toLocaleString("en-IN")} leads flagged. Runs automatically every 10 days.</p>
+            <p className="sub">Last reminder screen on {dateLabel(screen.date, false)} — {screen.regulars.toLocaleString("en-IN")} regulars, {screen.leads.toLocaleString("en-IN")} leads flagged{screen.mail_result?.sent ? ", emailed to the team" : ""}. Runs automatically every 10 days.</p>
           )}
         </div>
       </div>
