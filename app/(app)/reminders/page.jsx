@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { quietRegulars, staleLeads } from "@/lib/insights";
+import { latestScreen } from "@/lib/reminders";
 import { agoLabel, dateLabel, money, notePreview } from "@/lib/format";
-import { StatusChip } from "@/components/Berth";
 import LeadStageCell from "@/components/LeadStageCell";
 
 export const metadata = { title: "Reminders · Snackible CRM" };
@@ -13,7 +13,7 @@ const DAYS = [7, 14, 30, 45, 60];
 export default async function RemindersPage({ searchParams }) {
   const sp = await searchParams;
   const days = DAYS.includes(Number(sp.days)) ? Number(sp.days) : 14;
-  const [regulars, leads] = await Promise.all([quietRegulars(50, CHANNEL), staleLeads(days, 100)]);
+  const [regulars, leads, screen] = await Promise.all([quietRegulars(50, CHANNEL), staleLeads(days, 100), latestScreen()]);
 
   const href = (over) => {
     const next = { days, ...over };
@@ -27,6 +27,9 @@ export default async function RemindersPage({ searchParams }) {
         <div>
           <h1>Reminders</h1>
           <p>Who to reach out to now: regulars that have gone quiet, and open leads waiting on a follow-up. Worked out live, B2B only.</p>
+          {screen && (
+            <p className="sub">Last reminder screen on {dateLabel(screen.date, false)} — {screen.regulars.toLocaleString("en-IN")} regulars, {screen.leads.toLocaleString("en-IN")} leads flagged. Runs automatically every 10 days.</p>
+          )}
         </div>
       </div>
 
